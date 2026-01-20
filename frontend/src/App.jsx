@@ -12,7 +12,11 @@ function App() {
   const [switchingTimeframe, setSwitchingTimeframe] = useState(false);
   const [currentChain, setCurrentChain] = useState('Solana'); // Track current chain
 
-  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3002';
+  // Auto-detect production backend URL
+  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 
+    (window.location.hostname.includes('railway.app') 
+      ? 'https://goldrush-sales-tool-production.up.railway.app' 
+      : 'http://localhost:3002');
 
   const [marketState, setMarketState] = useState({
     goldrush: { ticks: {}, trades: [], logs: [] },
@@ -26,8 +30,11 @@ function App() {
   const currentSymbol = Object.keys(marketState.ticks)[0] || 'BONK';
 
   const connectWebSocket = () => {
-    // Use environment variable for deployment, fallback to localhost for dev
-    const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:3002';
+    // Auto-detect production WebSocket URL
+    const WS_URL = import.meta.env.VITE_WS_URL || 
+      (window.location.hostname.includes('railway.app') 
+        ? 'wss://goldrush-sales-tool-production.up.railway.app' 
+        : 'ws://localhost:3002');
     const ws = new WebSocket(WS_URL);
 
     ws.onopen = () => {

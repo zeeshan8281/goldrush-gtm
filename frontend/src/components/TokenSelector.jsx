@@ -6,8 +6,11 @@ const TokenSelector = ({ onChainChange }) => {
     const [chain, setChain] = useState('BASE');
     const [loading, setLoading] = useState(false);
 
-    // Use environment variable for backend URL, fallback to localhost
-    const API_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3002';
+    // Auto-detect production backend URL
+    const API_URL = import.meta.env.VITE_BACKEND_URL || 
+      (window.location.hostname.includes('railway.app') 
+        ? 'https://goldrush-sales-tool-production.up.railway.app' 
+        : 'http://localhost:3002');
 
     const handleUpdate = async () => {
         if (!address) return;

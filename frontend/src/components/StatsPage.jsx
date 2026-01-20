@@ -3,7 +3,11 @@ import { createChart } from 'lightweight-charts';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend, Cell } from 'recharts';
 import { TrendingUp, TrendingDown, Trophy, Clock, Activity, BarChart3, Zap, Timer, Shield, Gauge, Info } from 'lucide-react';
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3002';
+// Auto-detect production backend URL
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 
+  (typeof window !== 'undefined' && window.location.hostname.includes('railway.app') 
+    ? 'https://goldrush-sales-tool-production.up.railway.app' 
+    : 'http://localhost:3002');
 
 // Provider colors (with transparency for overlapping bars)
 const COLORS = {
